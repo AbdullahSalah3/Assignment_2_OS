@@ -1,0 +1,122 @@
+
+Exercise 1: Process Creation Using fork()
+
+ 
+- fork() creates a new process (the child) that is a copy of the original process (the parent).
+- Return values of fork():
+  * 0 in the child process.
+  * The child's PID (a positive number) in the parent process.
+  * -1 if the process creation fails.
+- getpid() returns the process ID (PID) of the current process.
+- The program checks the return value of fork() to tell the parent from the child.
+- The output order can change because the OS scheduler decides which process runs first.
+ 
+Compilation:
+gcc process_creation.c -o process_creation
+ 
+Execution:
+./process_creation
+ 
+ 
+----------------------------------------------
+
+Exercise 2: Running a Process in Background
+
+ 
+- The ampersand (&) runs a command in the background, so the terminal stays free.
+ 
+Command:
+sleep 300 &
+ 
+- This starts a process that sleeps for 300 seconds without blocking the terminal.
+- To display the background jobs:
+ 
+jobs
+ 
+- The jobs command lists the background jobs started from the current terminal.
+ 
+
+--------------------------------------------
+
+Exercise 3: Stopping a Process
+
+ 
+- The ps command displays information about running processes.
+ 
+Command:
+ps aux | grep sleep
+ 
+- grep searches for processes containing the word "sleep".
+- The grep command itself may also appear in the list. This is normal.
+- To terminate the process:
+ 
+kill PID
+ 
+- PID means Process ID.
+- kill sends the default termination signal (SIGTERM) to the selected process.
+- To check that the process stopped:
+ 
+ps aux | grep sleep
+ 
+ 
+-------------------------------------------
+
+Exercise 4: Pause and Resume a Process
+
+ 
+To pause a process:
+kill -STOP PID
+ 
+- The STOP signal (SIGSTOP) pauses the process.
+ 
+To resume the process:
+kill -CONT PID
+ 
+- The CONT signal (SIGCONT) lets the paused process continue running.
+- The PID stays the same because it is the same process.
+ 
+
+--------------------------------------------
+
+Exercise 5: Linker
+
+ 
+- A linker combines object files and libraries to create an executable program.
+- file1.c contains the hello() function.
+- file2.c contains the main() function, which calls hello().
+- The linker connects the call in file2.c to the definition in file1.c.
+ 
+Compilation and linking:
+gcc file1.c file2.c -o linker_demo
+ 
+Execution:
+./linker_demo
+ 
+Expected output:
+Hello from file1!
+ 
+- If file1.c is modified, compile and link the files again to create the updated executable.
+ 
+ 
+--------------------------------------------
+
+Exercise 6: Loader
+
+ 
+- The loader is the part of the operating system that loads an executable program into memory so it can run.
+- The program in this exercise prints a simple message.
+ 
+Compilation:
+gcc simple_program.c -o simple_program
+ 
+Execution:
+./simple_program
+ 
+Expected output:
+This is a simple program.
+ 
+To inspect the shared libraries used by the program:
+ldd simple_program
+ 
+- ldd displays the shared libraries required by the executable.
+- The libraries can differ from one Linux system to another.
